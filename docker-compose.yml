@@ -1,0 +1,17 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: local-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:alpine
+    container_name: local-redis
+    ports:
+      - "6337:6379" # Maps your app's 6337 to Docker's 6379
+
+volumes:
+  mongo-data:
